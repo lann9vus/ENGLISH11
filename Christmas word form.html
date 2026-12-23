@@ -1,0 +1,563 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Christmas word form</title>
+<meta name="claude:search" content="Interactive English word form practice for Global Success 8 with a Christmas theme. Students see the Vietnamese meaning and type the English noun, verb, adjective and adverb into a table, then complete 47 fill-in sentences. Dark pine-green page with snow and fairy lights that light up as answers are correct.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: one centered column on a night-pine ground; sticky header with fairy-light progress, two tabs, a table that turns into stacked cards on phones. */
+:root {
+  --pine: #0f2a22;
+  --pine-2: #17382d;
+  --pine-3: #1f4a3b;
+  --cream: #fbf3e2;
+  --ink: #23201b;
+  --berry: #c8283a;
+  --berry-dk: #9d1a2a;
+  --gold: #f2c14e;
+  --mint: #7fd6a2;
+  --line: #2f5c4b;
+  --muted: #a9c7b8;
+  --bad: #ff8d8d;
+  --display: "Mountains of Christmas", "Georgia", serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--pine);
+  color: var(--cream);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+  padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+  margin: 0;
+  min-height: 100vh;
+}
+#snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+.wrap { position: relative; z-index: 1; max-width: 1080px; margin: 0 auto; }
+
+header.top { padding: 28px 0 8px; text-align: center; }
+.kicker { font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 800; }
+h1 { font-family: var(--display); font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.05; margin: 6px 0 6px; color: var(--cream); text-wrap: balance; }
+h1 em { font-style: normal; color: var(--berry); text-shadow: 0 0 0 var(--cream); -webkit-text-stroke: 0; color: #ff6b7b; }
+.sub { color: var(--muted); margin: 0 auto; max-width: 56ch; text-wrap: balance; }
+
+.lights { display: flex; justify-content: center; gap: clamp(6px, 1.6vw, 14px); padding: 18px 0 6px; flex-wrap: nowrap; position: relative; }
+.lights::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: #0a1c16; }
+.bulb { width: 12px; height: 18px; border-radius: 50% 50% 55% 55%; background: #26453a; position: relative; transition: background .4s, box-shadow .4s; flex: none; }
+.bulb::before { content: ""; position: absolute; left: 3px; top: -5px; width: 6px; height: 6px; background: #0a1c16; border-radius: 1px; }
+.bulb.on.c0 { background: #ff4d5e; box-shadow: 0 0 12px 2px #ff4d5e88; }
+.bulb.on.c1 { background: var(--gold); box-shadow: 0 0 12px 2px #f2c14e88; }
+.bulb.on.c2 { background: #5be08f; box-shadow: 0 0 12px 2px #5be08f88; }
+.bulb.on.c3 { background: #6cc4ff; box-shadow: 0 0 12px 2px #6cc4ff88; }
+
+.scorebar { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding: 10px 0 18px; }
+.pill { background: var(--pine-2); border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: .9rem; font-variant-numeric: tabular-nums; }
+.pill b { color: var(--gold); }
+
+nav.tabs { display: flex; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; padding: 10px 0; background: linear-gradient(var(--pine) 75%, transparent); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--pine); z-index: 10; }
+.tab { flex: 1; font: inherit; font-weight: 800; padding: 12px 10px; border-radius: 10px; border: 2px solid var(--line); background: var(--pine-2); color: var(--cream); cursor: pointer; transition: background .2s, border-color .2s; }
+.tab small { display: block; font-weight: 600; color: var(--muted); font-size: .78rem; }
+.tab[aria-selected="true"] { background: var(--berry); border-color: #ff6b7b; }
+.tab[aria-selected="true"] small { color: #ffe3e6; }
+.tab:hover { border-color: var(--gold); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 12px 0 14px; }
+.btn { font: inherit; font-weight: 800; font-size: .92rem; padding: 9px 16px; border-radius: 10px; border: 2px solid transparent; cursor: pointer; }
+.btn.primary { background: var(--gold); color: #3a2a00; }
+.btn.primary:hover { background: #ffd36e; }
+.btn.ghost { background: transparent; border-color: var(--line); color: var(--cream); }
+.btn.ghost:hover { border-color: var(--gold); }
+.btn.danger.armed { background: var(--berry); border-color: #ff6b7b; }
+.toggle { display: inline-flex; gap: 8px; align-items: center; margin-left: auto; font-weight: 700; font-size: .92rem; color: var(--muted); cursor: pointer; }
+.toggle input { width: 18px; height: 18px; accent-color: var(--gold); }
+
+.intro { background: var(--pine-2); border: 1px dashed var(--line); border-radius: 12px; padding: 10px 14px; color: var(--muted); font-size: .95rem; }
+.intro b { color: var(--cream); }
+
+/* word form table */
+.tablebox { margin-top: 14px; }
+table.wf { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--pine-2); border-radius: 14px; overflow: hidden; border: 1px solid var(--line); }
+.wf th { background: var(--berry-dk); color: var(--cream); font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: 12px 10px; text-align: left; font-weight: 800; }
+.wf th small { display: block; text-transform: none; letter-spacing: 0; font-weight: 600; opacity: .8; }
+.wf td { padding: 12px 10px; vertical-align: top; border-top: 1px solid var(--line); }
+.wf tbody tr:nth-child(even) td { background: #153329; }
+.wf td.no { width: 52px; text-align: center; font-family: var(--display); font-size: 1.5rem; color: var(--gold); }
+.wf th.no { width: 52px; text-align: center; }
+.item { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.item:last-child { margin-bottom: 0; }
+.vi { font-size: .85rem; color: var(--muted); font-style: italic; }
+.none { color: #5f8574; font-weight: 800; letter-spacing: .2em; }
+
+.ans { font: inherit; font-weight: 700; color: var(--ink); background: var(--cream); border: 2px solid transparent; border-radius: 8px; padding: 7px 10px; width: 100%; min-width: 0; }
+.ans::placeholder { color: #8c8372; font-weight: 600; letter-spacing: .12em; }
+.ans:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 3px #f2c14e55; }
+.ans.ok { background: #d3f5df; border-color: #2fae64; color: #0b3b1e; }
+.ans.no-ok { background: #ffe0e0; border-color: var(--berry); color: #6a0f1c; animation: shake .3s; }
+.ans.shown { background: #fff0c4; border-color: var(--gold); color: #4a3500; }
+@keyframes shake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+/* sentences */
+ol.qs { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; counter-reset: q; }
+.q { display: flex; gap: 12px; align-items: baseline; background: var(--pine-2); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.q .n { font-family: var(--display); font-size: 1.5rem; color: var(--gold); min-width: 2ch; text-align: right; flex: none; }
+.q .s { min-width: 0; line-height: 2.3; font-size: 1.04rem; }
+.q .s .ans { display: inline-block; width: var(--w, 11ch); vertical-align: baseline; padding: 3px 8px; margin: 0 2px; text-align: center; }
+.key { display: inline-block; background: var(--berry); color: var(--cream); font-weight: 800; font-size: .8rem; letter-spacing: .08em; padding: 2px 9px; border-radius: 6px; margin-left: 4px; white-space: nowrap; }
+.q.done { border-color: #2fae64; }
+.altnote { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+
+/* quiz */
+.quiz { margin-top: 14px; }
+.qtop { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 800; color: var(--muted); font-size: .92rem; margin-bottom: 8px; }
+.qtop b { color: var(--gold); font-variant-numeric: tabular-nums; }
+.bar { height: 10px; background: var(--pine-2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin-bottom: 16px; }
+.bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ff6b7b, var(--gold)); transition: width .3s; }
+.card { background: var(--pine-2); border: 1px solid var(--line); border-radius: 16px; padding: clamp(16px, 4vw, 28px); }
+.card .prompt { font-size: clamp(1.1rem, 2.6vw, 1.4rem); line-height: 1.7; font-weight: 600; margin: 0 0 8px; text-wrap: pretty; }
+.blank { display: inline-block; min-width: 5.5ch; padding: 0 10px; border-bottom: 3px solid var(--gold); text-align: center; color: var(--gold); font-weight: 800; }
+.blank.good { color: var(--mint); border-color: var(--mint); }
+.blank.bad { color: var(--bad); border-color: var(--bad); }
+.qin { display: inline-block; width: var(--w, 11ch); max-width: 100%; text-align: center; padding: 3px 8px; margin: 0 4px; font-size: inherit; vertical-align: baseline; }
+.opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 18px 0 4px; }
+.opt { display: flex; align-items: center; gap: 10px; text-align: left; font: inherit; font-weight: 800; font-size: 1.05rem; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--pine-3); color: var(--cream); cursor: pointer; min-width: 0; overflow-wrap: anywhere; }
+.opt:hover:not(:disabled) { border-color: var(--gold); background: #265a48; }
+.opt .k { flex: none; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--pine); color: var(--gold); font-size: .8rem; }
+.opt:disabled { cursor: default; }
+.opt.right { background: #1f7a4a; border-color: var(--mint); }
+.opt.wrong { background: var(--berry-dk); border-color: #ff6b7b; }
+.opt.dim { opacity: .55; }
+.fb { margin-top: 14px; padding: 12px 14px; border-radius: 12px; background: var(--pine); border: 1px dashed var(--line); }
+.fb strong { display: block; font-size: 1.05rem; }
+.fb.good strong { color: var(--mint); }
+.fb.bad strong { color: var(--bad); }
+.fb p { margin: 4px 0 0; color: var(--muted); font-size: .92rem; }
+.next { margin-top: 14px; display: flex; justify-content: flex-end; }
+.result { text-align: center; }
+.result .big { font-family: var(--display); font-size: clamp(3rem, 12vw, 5rem); color: var(--gold); line-height: 1; margin: 6px 0; }
+.result .msg { color: var(--muted); margin: 0 0 16px; }
+.result .acts { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 18px; }
+.review { text-align: left; display: grid; gap: 8px; margin-top: 8px; }
+.review h3 { margin: 10px 0 0; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; color: #ff8a98; }
+.review div { background: var(--pine); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: .95rem; }
+.review div b { color: var(--mint); }
+.review div span { display: block; color: var(--muted); font-size: .85rem; }
+@media (max-width: 560px) { .opts { grid-template-columns: 1fr; } }
+footer { text-align: center; color: var(--muted); font-size: .85rem; padding-top: 28px; }
+.hidden-panel { display: none; }
+
+/* phone: stack the table into one card per row */
+@media (max-width: 760px) {
+  table.wf, .wf tbody, .wf tr, .wf td { display: block; width: 100%; }
+  .wf thead { display: none; }
+  .wf tr { border-top: 6px solid var(--pine); padding: 10px 6px 12px; }
+  .wf tr:first-child { border-top: 0; }
+  .wf td { border: 0; padding: 6px 8px; background: transparent !important; }
+  .wf td.no { width: auto; text-align: left; font-size: 1.7rem; padding-bottom: 0; }
+  .wf td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: #ff8a98; margin-bottom: 4px; }
+  .wf td.empty { display: none; }
+  .toggle { margin-left: 0; }
+  .q { flex-direction: column; gap: 2px; }
+  .q .n { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ans.no-ok { animation: none; }
+  .bulb { transition: none; }
+}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">Global Success 8 · 1st Final Review</div>
+    <h1>Word Form <em>Workshop</em></h1>
+    <p class="sub">Nhìn nghĩa tiếng Việt, gõ từ tiếng Anh. Mỗi đáp án đúng sẽ thắp thêm một bóng đèn.</p>
+    <div class="lights" id="lights" aria-hidden="true"></div>
+    <div class="scorebar">
+      <span class="pill">Part I: <b id="s1">0</b>/<span id="t1">0</span></span>
+      <span class="pill">Part II: <b id="s2">0</b>/<span id="t2">0</span></span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab1" aria-selected="true" aria-controls="p1">Part I<small>Word form · bảng từ</small></button>
+    <button class="tab" role="tab" id="tab2" aria-selected="false" aria-controls="p2">Part II<small>Quiz · 47 câu tự điền</small></button>
+  </nav>
+
+  <section id="p1" role="tabpanel" aria-labelledby="tab1">
+    <div class="tools">
+      <button class="btn primary" data-act="check" data-part="1">Kiểm tra</button>
+      <button class="btn ghost" data-act="show" data-part="1">Hiện đáp án</button>
+      <button class="btn ghost danger" data-act="reset" data-part="1">Làm lại</button>
+      <label class="toggle"><input type="checkbox" class="hintbox"> Gợi ý chữ cái đầu</label>
+    </div>
+    <div class="intro">Điền <b>từ tiếng Anh</b> vào mỗi ô theo nghĩa tiếng Việt. Dấu <b>—</b> nghĩa là không có dạng từ đó. Nhấn <b>Enter</b> để kiểm tra ô đang gõ và chuyển sang ô kế tiếp.</div>
+    <div class="tablebox">
+      <table class="wf">
+        <thead><tr>
+          <th class="no">No.</th>
+          <th>Noun <small>danh từ</small></th>
+          <th>Verb <small>động từ</small></th>
+          <th>Adjective <small>tính từ</small></th>
+          <th>Adverb <small>trạng từ</small></th>
+        </tr></thead>
+        <tbody id="wfbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="p2" role="tabpanel" aria-labelledby="tab2" class="hidden-panel">
+    <div id="quiz" class="quiz" aria-live="polite"></div>
+  </section>
+
+  <footer>Merry Christmas and happy studying!</footer>
+</div>
+
+<script>
+(function () {
+  /* ---------- DATA ---------- */
+  var E = function (en, vi) { return { en: en, vi: vi }; };
+  var ROWS = [
+    [[E("culture","văn hóa")], [], [E("cultural","thuộc văn hóa")], [E("culturally","về mặt văn hóa")]],
+    [[E("celebration","lễ kỷ niệm; sự ăn mừng")], [E("celebrate","tổ chức lễ; ăn mừng")], [E("celebrated","nổi tiếng")], []],
+    [[E("decoration","sự trang trí; đồ trang trí"), E("decorator","người trang trí")], [E("decorate","trang trí")], [E("decorative","có tác dụng trang trí"), E("decorated","được trang trí")], [E("decoratively","theo cách trang trí")]],
+    [[E("admiration","sự ngưỡng mộ"), E("admirer","người ngưỡng mộ")], [E("admire","ngưỡng mộ")], [E("admirable","đáng ngưỡng mộ")], [E("admirably","một cách đáng khâm phục")]],
+    [[E("experience","kinh nghiệm; trải nghiệm")], [E("experience","trải nghiệm")], [E("experienced","có kinh nghiệm"), E("inexperienced","thiếu kinh nghiệm")], []],
+    [[E("diversity","sự đa dạng")], [], [E("diverse","đa dạng")], []],
+    [[E("preservation","sự bảo tồn")], [E("preserve","bảo tồn; gìn giữ")], [E("preserved","được bảo tồn")], []],
+    [[E("respect","sự tôn trọng"), E("disrespect","sự thiếu tôn trọng")], [E("respect","tôn trọng"), E("disrespect","thiếu tôn trọng")], [E("respectful","lễ phép; tôn trọng"), E("disrespectful","thiếu tôn trọng")], [E("respectfully","một cách lễ phép"), E("disrespectfully","một cách thiếu tôn trọng")]],
+    [[E("connection","sự kết nối"), E("disconnection","sự ngắt kết nối")], [E("connect","kết nối"), E("disconnect","ngắt kết nối")], [E("connected","được kết nối"), E("disconnected","mất kết nối")], []],
+    [[E("convenience","sự thuận tiện"), E("inconvenience","sự bất tiện")], [E("inconvenience","gây bất tiện")], [E("convenient","thuận tiện"), E("inconvenient","bất tiện")], [E("conveniently","một cách thuận tiện"), E("inconveniently","một cách bất tiện")]]
+  ];
+  var LABELS = ["Noun", "Verb", "Adjective", "Adverb"];
+
+  var Q = [
+    ["The museum helps young people understand the rich ___ of the local ethnic groups.", "CULTURAL", ["culture","cultures"]],
+    ["The village holds a ___ event every spring to welcome visitors.", "CULTURE", ["cultural"]],
+    ["The festival brings people from different backgrounds together ___.", "CULTURE", ["culturally"]],
+    ["The school organised a small ___ for its tenth anniversary.", "CELEBRATE", ["celebration"]],
+    ["People usually ___ the harvest festival with music and traditional games.", "CELEBRATION", ["celebrate"]],
+    ["The town is ___ for its beautiful lantern festival.", "CELEBRATE", ["celebrated"]],
+    ["The children made colourful ___ for the classroom.", "DECORATE", ["decorations"]],
+    ["The festival hired a professional ___ to prepare the main stage.", "DECORATE", ["decorator"]],
+    ["The paper flowers are simple but very ___.", "DECORATE", ["decorative"]],
+    ["The hall was beautifully ___ with flowers and lanterns.", "DECORATION", ["decorated"]],
+    ["The students arranged the candles ___ around the large cake.", "DECORATE", ["decoratively"]],
+    ["The villagers ___ their houses before the New Year festival.", "DECORATION", ["decorate","decorated"]],
+    ["We have great ___ for the artisans who keep traditional crafts alive.", "ADMIRE", ["admiration"]],
+    ["The singer has many young ___ in different countries.", "ADMIRE", ["admirers"]],
+    ["Many visitors ___ the skill of the traditional musicians.", "ADMIRATION", ["admire","admired"]],
+    ["Helping elderly people in the community is an ___ action.", "ADMIRE", ["admirable"]],
+    ["The students behaved ___ during the ceremony.", "ADMIRE", ["admirably"]],
+    ["My first visit to a mountain village was an unforgettable ___.", "EXPERIENCED", ["experience"]],
+    ["Children can ___ local culture by joining the festival activities.", "INEXPERIENCED", ["experience"]],
+    ["The tour guide is very ___ and knows a lot about the region.", "EXPERIENCE", ["experienced"]],
+    ["The ___ volunteers needed clear instructions before the activity began.", "EXPERIENCE", ["inexperienced","experienced"]],
+    ["Vietnam is famous for its cultural ___.", "DIVERSE", ["diversity"]],
+    ["The museum introduces the ___ traditions of many ethnic groups.", "DIVERSITY", ["diverse"]],
+    ["The ___ of old houses helps protect the history of the village.", "PRESERVE", ["preservation"]],
+    ["The community works hard to ___ its traditional festivals.", "PRESERVATION", ["preserve"]],
+    ["The museum displays several well-___ wooden tools.", "PRESERVE", ["preserved"]],
+    ["Showing ___ for other people's customs is important.", "RESPECTFUL", ["respect"]],
+    ["The teacher spoke about the harmful effects of ___ in public places.", "DISRESPECTFUL", ["disrespect"]],
+    ["We should ___ the traditions of every ethnic group.", "RESPECTFUL", ["respect"]],
+    ["It is wrong to ___ other people's beliefs.", "DISRESPECTFUL", ["disrespect"]],
+    ["The children were ___ to the elders during the ceremony.", "RESPECT", ["respectful","disrespectful"]],
+    ["His ___ behaviour made the visitors feel uncomfortable.", "RESPECT", ["disrespectful"]],
+    ["The students listened ___ while the village elder was speaking.", "RESPECT", ["respectfully","disrespectfully"]],
+    ["The tourist acted ___ and laughed at the local tradition.", "RESPECT", ["disrespectfully"]],
+    ["The internet provides a strong ___ between people in distant places.", "CONNECT", ["connection"]],
+    ["The sudden ___ of the phone line stopped the conversation.", "CONNECT", ["disconnection"]],
+    ["This bridge ___ the two villages across the river.", "CONNECTION", ["connects","connected"]],
+    ["Please ___ the device before cleaning it.", "DISCONNECTION", ["disconnect"]],
+    ["The computer is ___ to the school network.", "CONNECT", ["connected"]],
+    ["The villages became ___ after the storm damaged the telephone lines.", "CONNECT", ["disconnected"]],
+    ["Online maps are useful because they offer great ___ for travellers.", "CONVENIENT", ["convenience"]],
+    ["The delay caused a lot of ___ for the passengers.", "INCONVENIENT", ["inconvenience","inconveniences"]],
+    ["The broken lift may ___ elderly visitors.", "CONVENIENCE", ["inconvenience"]],
+    ["The new bus stop is very ___ for local students.", "CONVENIENCE", ["convenient","inconvenient"]],
+    ["It is ___ to travel without checking the bus timetable first.", "CONVENIENCE", ["inconvenient","convenient"]],
+    ["Visitors can ___ buy tickets through the museum's website.", "CONVENIENCE", ["conveniently"]],
+    ["The information board was placed ___ far from the main entrance.", "CONVENIENCE", ["inconveniently"]]
+  ];
+
+  /* ---------- STATE ---------- */
+  var KEY = "christmas-word-form-v1";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { saved = {}; }
+  function persist() {
+    try {
+      var o = {};
+      document.querySelectorAll(".ans").forEach(function (i) { if (i.value) o[i.id] = i.value; });
+      localStorage.setItem(KEY, JSON.stringify(o));
+    } catch (e) {}
+  }
+  var norm = function (s) { return (s || "").trim().toLowerCase().replace(/\s+/g, " "); };
+
+  /* ---------- BUILD PART I ---------- */
+  var body = document.getElementById("wfbody");
+  var h = "";
+  ROWS.forEach(function (r, ri) {
+    h += '<tr><td class="no">' + (ri + 1) + '</td>';
+    r.forEach(function (cell, ci) {
+      if (!cell.length) { h += '<td class="empty"><span class="none" aria-label="không có">—</span></td>'; return; }
+      h += '<td data-label="' + LABELS[ci] + '">';
+      cell.forEach(function (it, ii) {
+        var id = "a1-" + ri + "-" + ci + "-" + ii;
+        h += '<div class="item"><span class="vi">' + it.vi + '</span>' +
+             '<input class="ans" type="text" id="' + id + '" data-part="1" data-a="' + it.en + '" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="' + LABELS[ci] + ' ' + (ri + 1) + ': ' + it.vi + '"></div>';
+      });
+      h += '</td>';
+    });
+    h += '</tr>';
+  });
+  body.innerHTML = h;
+
+  /* ---------- CHECKING ---------- */
+  var inputs = Array.prototype.slice.call(document.querySelectorAll(".ans"));
+  inputs.forEach(function (i) {
+    i.dataset.hintph = i.dataset.a.split("|")[0].charAt(0) + " " + new Array(Math.min(i.dataset.a.split("|")[0].length, 12)).join("·");
+    if (saved[i.id]) i.value = saved[i.id];
+  });
+
+  function correct(i) { return i.dataset.a.split("|").indexOf(norm(i.value)) !== -1; }
+  function mark(i, force) {
+    i.classList.remove("ok", "no-ok", "shown");
+    if (!i.value.trim()) { setQ(i); return; }
+    i.classList.add(correct(i) ? "ok" : "no-ok");
+    setQ(i);
+  }
+  function setQ(i) {
+    var q = i.closest(".q");
+    if (q) q.classList.toggle("done", i.classList.contains("ok"));
+  }
+  function counts() {
+    var c1 = 0, t1 = 0, c2 = 0;
+    inputs.forEach(function (i) { t1++; if (i.classList.contains("ok")) c1++; });
+    Object.keys(results).forEach(function (k) { if (results[k]) c2++; });
+    return { c: { 1: c1, 2: c2 }, t: { 1: t1, 2: Q.length } };
+  }
+  var results = {};
+  function refresh() {
+    var r = counts();
+    document.getElementById("s1").textContent = r.c[1];
+    document.getElementById("s2").textContent = r.c[2];
+    document.getElementById("t1").textContent = r.t[1];
+    document.getElementById("t2").textContent = r.t[2];
+    var pct = (r.c[1] + r.c[2]) / (r.t[1] + r.t[2]);
+    var on = Math.round(pct * bulbs.length);
+    bulbs.forEach(function (b, k) { b.classList.toggle("on", k < on); });
+  }
+
+  /* lights */
+  var lightsEl = document.getElementById("lights"), bulbs = [];
+  for (var k = 0; k < 26; k++) {
+    var b = document.createElement("span");
+    b.className = "bulb c" + (k % 4);
+    lightsEl.appendChild(b); bulbs.push(b);
+  }
+
+  inputs.forEach(function (i, idx) {
+    i.addEventListener("input", function () {
+      i.classList.remove("ok", "no-ok", "shown");
+      setQ(i); refresh(); persist();
+    });
+    i.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        mark(i); refresh();
+        var scope = Array.prototype.slice.call(document.querySelectorAll('.ans[data-part="' + i.dataset.part + '"]'));
+        var nx = scope[scope.indexOf(i) + 1];
+        if (nx) nx.focus();
+      }
+    });
+  });
+
+  /* toolbar */
+  var armed = {};
+  document.querySelectorAll("[data-act]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var part = btn.dataset.part, act = btn.dataset.act;
+      var list = inputs.filter(function (i) { return i.dataset.part === part; });
+      if (act === "check") {
+        list.forEach(function (i) { mark(i); });
+      } else if (act === "show") {
+        list.forEach(function (i) {
+          if (!i.classList.contains("ok")) {
+            i.value = i.dataset.a.split("|")[0];
+            i.classList.remove("no-ok"); i.classList.add("shown");
+          }
+        });
+      } else if (act === "reset") {
+        if (!armed[part]) {
+          armed[part] = true; var old = btn.textContent;
+          btn.textContent = "Bấm lần nữa để xóa"; btn.classList.add("armed");
+          setTimeout(function () { armed[part] = false; btn.textContent = old; btn.classList.remove("armed"); }, 3000);
+          return;
+        }
+        armed[part] = false; btn.classList.remove("armed"); btn.textContent = "Làm lại";
+        list.forEach(function (i) { i.value = ""; i.classList.remove("ok", "no-ok", "shown"); setQ(i); });
+      }
+      refresh(); persist();
+    });
+  });
+
+  /* hint toggle (applies to every blank, kept in sync across tabs) */
+  var boxes = document.querySelectorAll(".hintbox");
+  boxes.forEach(function (bx) {
+    bx.addEventListener("change", function () {
+      boxes.forEach(function (o) { o.checked = bx.checked; });
+      inputs.forEach(function (i) { i.placeholder = bx.checked ? i.dataset.hintph : ""; });
+    });
+  });
+
+  /* tabs */
+  var t1 = document.getElementById("tab1"), t2 = document.getElementById("tab2");
+  var p1 = document.getElementById("p1"), p2 = document.getElementById("p2");
+  function show(n) {
+    t1.setAttribute("aria-selected", n === 1); t2.setAttribute("aria-selected", n === 2);
+    p1.classList.toggle("hidden-panel", n !== 1); p2.classList.toggle("hidden-panel", n !== 2);
+    window.scrollTo({ top: 0 });
+    if (n === 2) { var el = document.getElementById("qin") || document.getElementById("nbtn"); if (el) el.focus({ preventScroll: true }); }
+  }
+  t1.addEventListener("click", function () { show(1); });
+  t2.addEventListener("click", function () { show(2); });
+
+  /* ---------- QUIZ (Part II) ---------- */
+  var FAM = [
+    [0, 2, ["culture","cultures","cultural","culturally","multicultural"]],
+    [3, 5, ["celebration","celebrations","celebrate","celebrated","celebrating"]],
+    [6, 11, ["decoration","decorations","decorator","decorate","decorates","decorative","decorated","decoratively"]],
+    [12, 16, ["admiration","admirer","admirers","admire","admired","admirable","admirably"]],
+    [17, 20, ["experience","experiences","experiencing","experienced","inexperienced"]],
+    [21, 22, ["diversity","diversities","diverse","diversify"]],
+    [23, 25, ["preservation","preserve","preserves","preserved","preserving"]],
+    [26, 33, ["respect","disrespect","respectful","disrespectful","respectfully","disrespectfully"]],
+    [34, 39, ["connection","disconnection","connect","connects","disconnect","connected","disconnected"]],
+    [40, 46, ["convenience","inconvenience","inconveniences","convenient","inconvenient","conveniently","inconveniently"]]
+  ];
+  var MAP = {};
+  ROWS.forEach(function (r) { r.forEach(function (cell, ci) { cell.forEach(function (it) {
+    (MAP[it.en] = MAP[it.en] || []).push(LABELS[ci] + ": " + it.vi);
+  }); }); });
+  function info(w) {
+    var m = MAP[w] || MAP[w.replace(/s$/, "")] || MAP[w.replace(/d$/, "")] || [];
+    var seen = [];
+    m.forEach(function (x) { if (seen.indexOf(x) < 0) seen.push(x); });
+    return seen.join("  ·  ");
+  }
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function famOf(qi) { for (var k = 0; k < FAM.length; k++) if (qi >= FAM[k][0] && qi <= FAM[k][1]) return FAM[k][2]; return []; }
+  function optionsFor(qi) {
+    var acc = Q[qi][2], ans = acc[0];
+    var pool = shuffle(famOf(qi).filter(function (w) { return acc.indexOf(w) < 0; })).slice(0, 3);
+    return shuffle([ans].concat(pool));
+  }
+  function esc(t) { return t.replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  var quizEl = document.getElementById("quiz");
+  var order = [], pos = 0, locked = false, curOpts = [];
+  function startQuiz(idx) {
+    order = idx; pos = 0;
+    renderQ();
+  }
+  function renderQ() {
+    var qi = order[pos]; locked = false;
+    var parts = Q[qi][0].split("___");
+    var acc = Q[qi][2], w = Math.max.apply(null, acc.map(function (x) { return x.length; })) + 3;
+    var h = '<div class="qtop"><span>Câu <b>' + (qi + 1) + '</b> / ' + Q.length + '</span><span>Đang làm: <b>' + (pos + 1) + '</b> / ' + order.length + '</span></div>' +
+      '<div class="bar"><i style="width:' + (pos / order.length * 100) + '%"></i></div>' +
+      '<div class="card"><p class="prompt">' + esc(parts[0]) + '<input class="ans qin" id="qin" type="text" style="--w:' + w + 'ch" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Đáp án câu ' + (qi + 1) + '">' + esc(parts[1]) + ' <span class="key">' + Q[qi][1] + '</span></p>' +
+      '<div id="fb"></div><div class="next" id="nx"><button class="btn ghost" id="hbtn">Gợi ý</button><button class="btn primary" id="cbtn">Kiểm tra</button></div></div>';
+    quizEl.innerHTML = h;
+    var inp = document.getElementById("qin");
+    inp.focus({ preventScroll: true });
+    inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); submit(); } });
+    document.getElementById("cbtn").addEventListener("click", submit);
+    document.getElementById("hbtn").addEventListener("click", function () {
+      var a0 = Q[qi][2][0];
+      inp.placeholder = a0.charAt(0) + " " + new Array(a0.length).join("·");
+      inp.focus();
+    });
+  }
+  function submit() {
+    if (locked) return;
+    var inp = document.getElementById("qin");
+    if (!inp.value.trim()) { inp.focus(); return; }
+    locked = true;
+    var qi = order[pos], acc = Q[qi][2], ans = acc[0];
+    var ok = acc.indexOf(norm(inp.value)) >= 0;
+    results[qi] = ok;
+    inp.readOnly = true;
+    inp.classList.add(ok ? "ok" : "no-ok");
+    document.getElementById("hbtn").remove();
+    document.getElementById("cbtn").remove();
+    var shown = Q[qi][0].replace("___", ans);
+    document.getElementById("fb").innerHTML = '<div class="fb ' + (ok ? "good" : "bad") + '"><strong>' +
+      (ok ? "Chính xác!" : "Chưa đúng. Đáp án: " + acc.join(" / ")) + '</strong><p>' + esc(shown) + '</p>' +
+      (info(ans) ? '<p>' + esc(ans) + ' → ' + esc(info(ans)) + '</p>' : '') + '</div>';
+    var last = pos === order.length - 1;
+    document.getElementById("nx").innerHTML = '<button class="btn primary" id="nbtn">' + (last ? "Xem kết quả" : "Câu tiếp theo") + '</button>';
+    var nb = document.getElementById("nbtn"); nb.focus();
+    nb.addEventListener("click", advance);
+    refresh();
+  }
+  function advance() {
+    if (pos < order.length - 1) { pos++; renderQ(); window.scrollTo({ top: 0 }); } else renderResult();
+  }
+  function renderResult() {
+    var right = 0, wrong = [];
+    Q.forEach(function (q, i) { if (results[i]) right++; else wrong.push(i); });
+    var pct = right / Q.length;
+    var msg = pct === 1 ? "Hoàn hảo! Cây thông sáng rực." : pct >= .8 ? "Rất tốt! Ôn lại vài câu nữa là tuyệt đối." : pct >= .5 ? "Khá ổn. Làm lại các câu sai để chắc hơn." : "Cố lên! Xem lại bảng Part I rồi thử lại nhé.";
+    var h = '<div class="card result"><div class="kicker">Kết quả</div><div class="big">' + right + '/' + Q.length + '</div><p class="msg">' + msg + '</p><div class="acts">';
+    if (wrong.length) h += '<button class="btn primary" id="rw">Làm lại ' + wrong.length + ' câu sai</button>';
+    h += '<button class="btn ghost" id="ra">Làm lại từ đầu</button></div>';
+    if (wrong.length) {
+      h += '<div class="review"><h3>Các câu cần ôn</h3>';
+      wrong.forEach(function (i) {
+        h += '<div><b>' + (i + 1) + '.</b> ' + esc(Q[i][0].replace("___", Q[i][2][0])) + '<span>Từ gốc: ' + Q[i][1] + '</span></div>';
+      });
+      h += '</div>';
+    }
+    h += '</div>';
+    quizEl.innerHTML = h;
+    var rw = document.getElementById("rw");
+    if (rw) rw.addEventListener("click", function () { wrong.forEach(function (i) { delete results[i]; }); refresh(); startQuiz(wrong); });
+    document.getElementById("ra").addEventListener("click", function () { results = {}; refresh(); startQuiz(Q.map(function (_, i) { return i; })); });
+    window.scrollTo({ top: 0 });
+  }
+  startQuiz(Q.map(function (_, i) { return i; }));
+
+  /* initial score */
+  refresh();
+
+  /* snow */
+  var cv = document.getElementById("snow"), cx = cv.getContext("2d");
+  if (cx && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var W, H, flakes = [];
+    function size() { W = cv.width = innerWidth; H = cv.height = innerHeight; }
+    size(); addEventListener("resize", size);
+    for (var f = 0; f < 70; f++) flakes.push({ x: Math.random() * 1000, y: Math.random() * 1000, r: 1 + Math.random() * 2.6, s: .3 + Math.random() * .9, d: Math.random() * Math.PI * 2 });
+    (function tick() {
+      cx.clearRect(0, 0, W, H);
+      cx.fillStyle = "rgba(255,255,255,.7)";
+      flakes.forEach(function (p) {
+        p.y += p.s; p.d += .01; p.x += Math.sin(p.d) * .4;
+        if (p.y > H + 5) { p.y = -5; p.x = Math.random() * W; }
+        if (p.x > W + 5) p.x = -5; if (p.x < -5) p.x = W + 5;
+        cx.beginPath(); cx.arc(p.x % W, p.y, p.r, 0, 6.283); cx.fill();
+      });
+      requestAnimationFrame(tick);
+    })();
+  }
+})();
+</script>
+
+</body></html>
